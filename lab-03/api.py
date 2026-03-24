@@ -1,9 +1,11 @@
 from flask import Flask, jsonify, request
 
+from cipher.caesar import CaesarCipher
 from cipher.rsa import RSACipher
 
 
 app = Flask(__name__)
+caesar_cipher = CaesarCipher()
 rsa_cipher = RSACipher()
 
 
@@ -19,8 +21,10 @@ def _json_error(message: str, status_code: int = 400):
 def health():
     return jsonify(
         {
-            "message": "RSA API is running",
+            "message": "Cipher API is running",
             "endpoints": [
+                "/api/caesar/encrypt",
+                "/api/caesar/decrypt",
                 "/api/rsa/generate_keys",
                 "/api/rsa/encrypt",
                 "/api/rsa/decrypt",
@@ -29,6 +33,28 @@ def health():
             ],
         }
     )
+
+
+@app.route("/api/caesar/encrypt", methods=["POST"])
+def caesar_encrypt():
+    data = _get_json()
+    plain_text = data.get("plain_text", "")
+    try:
+        key = int(data.get("key", 0))
+    except (TypeError, ValueError):
+        return _json_error("key must be an integer.")
+    return jsonify({"encrypted_text": caesar_cipher.encrypt_text(plain_text, key)})
+
+
+@app.route("/api/caesar/decrypt", methods=["POST"])
+def caesar_decrypt():
+    data = _get_json()
+    cipher_text = data.get("cipher_text", "")
+    try:
+        key = int(data.get("key", 0))
+    except (TypeError, ValueError):
+        return _json_error("key must be an integer.")
+    return jsonify({"decrypted_text": caesar_cipher.decrypt_text(cipher_text, key)})
 
 
 @app.route("/api/rsa/generate_keys", methods=["GET", "POST"])

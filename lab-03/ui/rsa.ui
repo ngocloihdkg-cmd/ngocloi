@@ -52,7 +52,7 @@
      </font>
     </property>
     <property name="text">
-     <string>CipherText</string>
+     <string>CipherText:</string>
     </property>
    </widget>
    <widget class="QTextEdit" name="txt_cipher_text">
@@ -68,15 +68,16 @@
    <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
-      <x>286</x>
-      <y>110</y>
-      <width>281</width>
+      <x>290</x>
+      <y>60</y>
+      <width>181</width>
       <height>51</height>
      </rect>
     </property>
     <property name="font">
      <font>
-      <pointsize>24</pointsize>
+      <family>Tahoma</family>
+      <pointsize>26</pointsize>
      </font>
     </property>
     <property name="text">
@@ -99,7 +100,7 @@
    <widget class="QLabel" name="label_2">
     <property name="geometry">
      <rect>
-      <x>30</x>
+      <x>10</x>
       <y>180</y>
       <width>91</width>
       <height>31</height>
@@ -111,7 +112,7 @@
      </font>
     </property>
     <property name="text">
-     <string>Plain Text</string>
+     <string>Plain Text:</string>
     </property>
    </widget>
    <widget class="QTextEdit" name="txt_info">
@@ -175,7 +176,7 @@
      </font>
     </property>
     <property name="text">
-     <string>Signature</string>
+     <string>Signature:</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_5">
@@ -193,14 +194,14 @@
      </font>
     </property>
     <property name="text">
-     <string>Information</string>
+     <string>Information:</string>
     </property>
    </widget>
    <widget class="QPushButton" name="btn_gen_keys">
     <property name="geometry">
      <rect>
-      <x>480</x>
-      <y>130</y>
+      <x>320</x>
+      <y>470</y>
       <width>161</width>
       <height>23</height>
      </rect>
