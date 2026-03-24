@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Lab02 Flask Cipher{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="backdrop"></div>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}">
+            <span class="logo">L2</span>
+            <span>
+                <strong>Lab02 Flask Demo</strong>
+                <small>Question 1</small>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            {% for slug, item in nav_items.items() %}
+                <a href="{{ url_for('cipher_page', slug=slug) }}">{{ item.title }}</a>
+            {% endfor %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

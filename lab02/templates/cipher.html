@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cipher.title }} | Lab02 Flask Cipher{% endblock %}
+
+{% block content %}
+<section class="hero compact">
+    <div class="hero-main card">
+        <span class="pill">{{ cipher.title }}</span>
+        <h1>{{ cipher.headline }}</h1>
+        <p>{{ cipher.description }}</p>
+    </div>
+
+    <div class="hero-side card">
+        <p>Luu y</p>
+        <p>{{ cipher.note }}</p>
+    </div>
+</section>
+
+<section class="grid">
+    <article class="card panel">
+        <div class="panel-head">
+            <span class="pill">Encryption</span>
+            <h2>Nhap plain text</h2>
+        </div>
+
+        {% if encrypt_error %}
+            <div class="message error">{{ encrypt_error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('encrypt', slug=slug) }}" class="form-stack">
+            <label for="encrypt-text">Plain text</label>
+            <textarea id="encrypt-text" name="text" rows="6" placeholder="Nhap noi dung can ma hoa">{{ encrypt_form.text }}</textarea>
+
+            <label for="encrypt-key">{{ cipher.key_label }}</label>
+            <input
+                id="encrypt-key"
+                type="{{ cipher.key_type }}"
+                name="key"
+                value="{{ encrypt_form.key }}"
+                placeholder="{{ cipher.key_placeholder }}"
+            >
+
+            <button type="submit" class="button primary">Encrypt</button>
+        </form>
+
+        {% if encrypt_result %}
+            <div class="result">
+                <p><strong>Encrypted text:</strong></p>
+                <pre>{{ encrypt_result }}</pre>
+            </div>
+        {% endif %}
+    </article>
+
+    <article class="card panel">
+        <div class="panel-head">
+            <span class="pill subtle">Decryption</span>
+            <h2>Nhap cipher text</h2>
+        </div>
+
+        {% if decrypt_error %}
+            <div class="message error">{{ decrypt_error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('decrypt', slug=slug) }}" class="form-stack">
+            <label for="decrypt-text">Cipher text</label>
+            <textarea id="decrypt-text" name="text" rows="6" placeholder="Nhap noi dung can giai ma">{{ decrypt_form.text }}</textarea>
+
+            <label for="decrypt-key">{{ cipher.key_label }}</label>
+            <input
+                id="decrypt-key"
+                type="{{ cipher.key_type }}"
+                name="key"
+                value="{{ decrypt_form.key }}"
+                placeholder="{{ cipher.key_placeholder }}"
+            >
+
+            <button type="submit" class="button secondary">Decrypt</button>
+        </form>
+
+        {% if decrypt_result %}
+            <div class="result">
+                <p><strong>Decrypted text:</strong></p>
+                <pre>{{ decrypt_result }}</pre>
+            </div>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

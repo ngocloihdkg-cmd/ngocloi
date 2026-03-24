@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Trang Chu | Lab02 Flask Cipher{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-main card">
+        <span class="pill">Thuc Hanh Flask</span>
+        <h1>Ung dung web demo cho 4 thuat toan ma hoa co dien</h1>
+        <p>
+            Trang nay tong hop yeu cau Cau 1: Vigenere, Rail Fence, Playfair va
+            Columnar Transposition. Moi thuat toan co trang rieng de ban thu ca
+            Encrypt va Decrypt.
+        </p>
+    </div>
+
+    <div class="hero-side card">
+        <p>Noi dung da hoan thien</p>
+        <ul>
+            <li>Trang chu lien ket 4 thuat toan</li>
+            <li>Form Encrypt va Decrypt tren tung trang</li>
+            <li>Kiem tra key co ban truoc khi xu ly</li>
+        </ul>
+    </div>
+</section>
+
+<section class="grid">
+    {% for slug, cipher in ciphers.items() %}
+        <article class="card feature">
+            <span class="pill subtle">{{ loop.index }}</span>
+            <h2>{{ cipher.title }}</h2>
+            <p>{{ cipher.headline }}</p>
+            <a class="button primary" href="{{ url_for('cipher_page', slug=slug) }}">Mo demo</a>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}
