@@ -1,33 +1,17 @@
-from cipher.caesar.alphabet import ALPHABET
-
 class CaesarCipher:
     def __init__(self):
-        self.alphabet = ALPHABET
-        
+        pass
+
+    def _shift_char(self, char: str, shift: int) -> str:
+        if not (char.isascii() and char.isalpha()):
+            return char
+        if char.isupper():
+            return chr((ord(char) - ord("A") + shift) % 26 + ord("A"))
+        return chr((ord(char) - ord("a") + shift) % 26 + ord("a"))
+
     def encrypt_text(self, text: str, key: int) -> str:
-        alphabet_len = len(self.alphabet)
-        text = text.upper()
-        encrypted_text = []
-        for letter in text:
-            if letter in self.alphabet:
-                letter_index = self.alphabet.index(letter)
-                output_index = (letter_index + key) % alphabet_len
-                output_letter = self.alphabet[output_index]
-                encrypted_text.append(output_letter)
-            else:
-                encrypted_text.append(letter)
-        return "".join(encrypted_text)
-        
+        return "".join(self._shift_char(char, key) for char in text)
+
     def decrypt_text(self, text: str, key: int) -> str:
-        alphabet_len = len(self.alphabet)
-        text = text.upper()
-        decrypted_text = []
-        for letter in text:
-            if letter in self.alphabet:
-                letter_index = self.alphabet.index(letter)
-                output_index = (letter_index - key) % alphabet_len
-                output_letter = self.alphabet[output_index]
-                decrypted_text.append(output_letter)
-            else:
-                decrypted_text.append(letter)
-        return "".join(decrypted_text)
+        return "".join(self._shift_char(char, -key) for char in text)
+
